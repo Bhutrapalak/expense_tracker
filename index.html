@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="">
+  <div class="container">
+    <header class="header">
+      <h2>💸 Expense Tracker</h2>
+
+      <!-- theme & dark‑mode controls -->
+      <div class="controls">
+        <!-- colour picker -->
+        <label class="color-label" title="Pick theme colour">
+          🎨 <input type="color" id="colorPicker">
+        </label>
+
+        <!-- dark‑mode switch -->
+        <label class="switch" title="Dark mode">
+          <input type="checkbox" id="darkToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </header>
+
+    <!-- balance summary -->
+    <div class="balance">
+      <h3>Your Balance</h3>
+      <h1 id="balance">₹0.00</h1>
+    </div>
+
+    <div class="inc-exp-container">
+      <div>
+        <h4>Income</h4>
+        <p class="money plus" id="money-plus">+₹0.00</p>
+      </div>
+      <div>
+        <h4>Expense</h4>
+        <p class="money minus" id="money-minus">-₹0.00</p>
+      </div>
+    </div>
+
+    <!-- search & filters -->
+    <section class="filters">
+      <input type="text" id="searchInput" placeholder="Search description…" />
+      <select id="filterCategory">
+        <option value="">All categories</option>
+      </select>
+      <select id="filterType">
+        <option value="">Income + Expense</option>
+        <option value="income">Income only</option>
+        <option value="expense">Expense only</option>
+      </select>
+      <input type="date" id="filterFrom">
+      <input type="date" id="filterTo">
+      <button id="clearFilters" class="btn-small">✖</button>
+    </section>
+
+    <h3>History</h3>
+    <ul id="list" class="list"></ul>
+
+    <!-- add transaction -->
+    <h3>Add New Transaction</h3>
+    <form id="form">
+      <div class="form-control">
+        <label for="text">Description</label>
+        <input type="text" id="text" placeholder="e.g. Grocery shopping" required />
+      </div>
+
+      <div class="form-control">
+        <label for="category">Category</label>
+        <select id="category" required></select>
+      </div>
+
+      <div class="form-control">
+        <label for="amount">Amount <small>(+ income, ‑ expense)</small></label>
+        <input type="number" id="amount" placeholder="₹" required />
+      </div>
+
+      <div class="form-control">
+        <label for="date">Date</label>
+        <input type="date" id="date" required />
+      </div>
+
+      <button class="btn">Add Transaction</button>
+    </form>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
